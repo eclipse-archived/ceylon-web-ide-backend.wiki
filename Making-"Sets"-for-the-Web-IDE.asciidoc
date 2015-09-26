@@ -89,3 +89,51 @@ by adding a `default` section like this:
 ```
 
 This will automatically load the given Gist into the code editor area of the Web IDE.
+
+## Final example
+
+So this is what a full example could look like:
+
+```json
+{
+  "sets": [
+    {
+      "title": "Chapters",
+      "items": [
+        {
+          "title": "Chapter 1: Classes",
+          "set": "709e69f4c5f41600cb7b"
+        },
+        {
+          "title": "Chapter 2: Functions",
+          "set": "ea42748b5d0a876e0aca"
+        },
+        {
+          "title": "Chapter 3: Objects",
+          "set": "1b458dcc0ce70c20af38"
+        }
+      ]
+    },
+    {
+      "title": "Chapter 1: Classes",
+      "items": [
+        {
+          "title": "Classes 101",
+          "gist": "9b4bafe29a28103818c9"
+        },
+        {
+          "title": "Dancing with Classes",
+          "gist": "30f58483e5d2c4181904"
+        },
+        {
+          "title": "Classes revisited",
+          "gist": "191112755a714d2bf291"
+        }
+      ]
+    }
+  ],
+  "default": {
+      "gist": "9b4bafe29a28103818c9"
+  }
+}
+```
