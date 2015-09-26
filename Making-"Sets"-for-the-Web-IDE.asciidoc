@@ -137,3 +137,9 @@ So this is what a full example could look like:
   }
 }
 ```
+
+This example actually has the Gist ID `709e69f4c5f41600cb7b` and if you look carefully
+you can see that the same ID is actually used in the Gist itself, so it refers to
+itself as "Chapter 1: Classes". There are actually 2 more Gists with the same first
+Set but different Items in the second Set. This was exploited to create a simplistic
+paging system.
