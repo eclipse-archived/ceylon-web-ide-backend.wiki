@@ -82,7 +82,7 @@ by adding a `default` section like this:
     "sets": [
         ; Put one or more of the above Sets here
     ],
-    default: {
+    "default": {
         "gist": "30f58483e5d2c4181904"
     }
 }
