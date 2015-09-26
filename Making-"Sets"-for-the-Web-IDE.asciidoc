@@ -1,0 +1,91 @@
+# Web IDE Sets
+
+Sets are a feature where a list of code examples
+can be defined and show together in the sidebar
+of the Web IDE.
+
+Each set consists of a title and a list of items
+that each have a title as well and a reference to
+some code or another set.
+
+## The format of an item within a Set
+
+The most used form will be:
+
+```json
+{
+    "title": "This is the title of an item",
+    "gist": "30f58483e5d2c4181904"
+}
+```
+
+The above show a single item with a SHA reference to a Gist containing a code example.
+The user will see the item displayed with the given title and when they click on it the
+given Gist will be retrieved from GitHub and the files therein will be loaded in the
+code editors in the main window.
+
+You can also refer to other sets like this:
+
+```json
+{
+    "title": "This is the title of an item",
+    "set": "709e69f4c5f41600cb7b"
+}
+```
+
+In this case if the user clicks the link the associated Gist will be
+retrieved from GitHub and the file called `index.json` will be
+extracted from it and its contents (as explained here in this document)
+will *replace* the current set displayed in the sidebar.
+
+## The format of a single Set
+
+Now we group items together into a set:
+
+```json
+{
+    "title": "This is the header that shows above the list",
+    "items": [
+        ; Put one or more of the above Items here
+    ]
+}
+```
+
+The title is the header that will be displayed prominently  above the list
+and serves no other purpose. The above example is for a single Set.
+But actually we can add several sets if we want so we need to group them
+together like this:
+
+## The format of the `index.json` file
+
+```json
+{
+    "sets": [
+        ; Put one or more of the above Sets here
+    ]
+}
+```
+
+The above is what the actual contents of a complete would be.
+It has to be stored in a Gist with the filename `index.json`.
+
+You can show any given set by simply adding the following request parameter
+to the URL of the Web IDE: `?set=709e69f4c5f41600cb7b` where you would replace
+the SHA with the one you created.
+
+When you create a Set like that it will only affect the contents of the sidebar,
+but if you want you can affect the first example that will be loaded automatically
+by adding a `default` section like this:
+
+```json
+{
+    "sets": [
+        ; Put one or more of the above Sets here
+    ],
+    default: {
+        "gist": "30f58483e5d2c4181904"
+    }
+}
+```
+
+This will automatically load the given Gist into the code editor area of the Web IDE.
